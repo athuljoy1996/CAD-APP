@@ -15,11 +15,12 @@ on:
       - "package.json"
       - "package-lock.json"
       - "docs/engineering-platform/**"
+      - "docs/DEPLOYMENT-CHECKLIST.md"
       - ".github/workflows/cadam-mcp-smoke.yml"
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build-and-export:
@@ -40,18 +41,11 @@ jobs:
         run: |
           npm ci --no-audit --no-fund
           npm run typecheck
+          npm run lint
           npx tsx --test src/server/modelCapabilities.test.ts
 
-      - name: Commit synchronized npm lockfile when dependencies change
-        run: |
-          if ! git diff --quiet -- package-lock.json; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add package-lock.json
-            git commit -m "chore: sync npm lockfile [skip ci]"
-            git push
-          fi
-
+      - name: Build production application
+        run: npm run build
 
       - name: Validate engineering capability and traveler JSON
         run: |
