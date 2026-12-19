@@ -51,6 +51,10 @@ export default defineConfig({
       spa: {
         enabled: true,
         maskPath: normalizedAppBase,
+        prerender:
+          process.env.CAPACITOR_BUILD === 'true'
+            ? { outputPath: '/index' }
+            : undefined,
       },
     }),
     nitro({
