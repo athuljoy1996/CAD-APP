@@ -1,5 +1,5 @@
 {
   "appId": "com.adamcad.cadam",
   "appName": "CADAM",
-  "webDir": "dist/cadam"
+  "webDir": ".output/public"
 }
