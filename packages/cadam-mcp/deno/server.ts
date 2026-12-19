@@ -63,7 +63,7 @@ const mcpHandler = createMcpHandler(() => {
     await Deno.mkdir(WORKSPACE, { recursive: true });
     const target = modelPath(name);
     await Deno.writeTextFile(target, source.endsWith("\n") ? source : source + "\n", { createNew: true });
-    return { content: [{ type: "text", text: `Created ${target}${description ? "\n" + description : ""}`] };
+    return { content: [{ type: "text", text: `Created ${target}${description ? "\n" + description : ""}` }] };
   });
 
   server.registerTool("cad_read_model", {
@@ -83,7 +83,7 @@ const mcpHandler = createMcpHandler(() => {
     const target = modelPath(name);
     await Deno.stat(target);
     await Deno.writeTextFile(target, source.endsWith("\n") ? source : source + "\n");
-    return { content: [{ type: "text", text: `Updated ${target}`] };
+    return { content: [{ type: "text", text: `Updated ${target}` }] };
   });
 
   server.registerTool("cad_set_parameter", {
@@ -100,7 +100,7 @@ const mcpHandler = createMcpHandler(() => {
     if (!pattern.test(source)) throw new Error(`Numeric top-level parameter '${parameter}' was not found.`);
     const updated = source.replace(pattern, (_match, before, _old, after) => before + String(value) + after);
     await Deno.writeTextFile(target, updated);
-    return { content: [{ type: "text", text: `Set ${parameter} = ${value} in ${safeModelName(name)}.scad`] };
+    return { content: [{ type: "text", text: `Set ${parameter} = ${value} in ${safeModelName(name)}.scad` }] };
   });
 
   server.registerTool("cad_export", {
@@ -120,14 +120,14 @@ const mcpHandler = createMcpHandler(() => {
     }).output();
     const log = new TextDecoder().decode(result.stdout) + new TextDecoder().decode(result.stderr);
     if (!result.success) throw new Error("OpenSCAD export failed:\n" + log);
-    return { content: [{ type: "text", text: `Exported ${output}\n${log}`] };
+    return { content: [{ type: "text", text: `Exported ${output}\n${log}` }] };
   });
 
   server.registerTool("cad_open_workspace", {
     description: "Return the configured CADAM workspace and OpenSCAD executable.",
     inputSchema: z.object({}),
   }, async () => ({
-    content: [{ type: "text", text: `Workspace: ${WORKSPACE}\nOpenSCAD executable: ${OPENSCAD_BIN}`] },
+    content: [{ type: "text", text: `Workspace: ${WORKSPACE}\nOpenSCAD executable: ${OPENSCAD_BIN}` }] },
   }));
 
   return server;
