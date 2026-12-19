@@ -1,0 +1,12 @@
+{
+  "nodeModulesDir": "auto",
+  "imports": {
+    "@modelcontextprotocol/server": "npm:@modelcontextprotocol/server@^2.0.0",
+    "zod": "npm:zod@^4.2.0"
+  },
+  "tasks": {
+    "check": "deno check server.ts server_test.ts",
+    "test": "deno test --allow-env server_test.ts",
+    "serve": "deno serve --allow-net --allow-env --allow-read --allow-write --allow-run=openscad --port=8000 server.ts"
+  }
+}
