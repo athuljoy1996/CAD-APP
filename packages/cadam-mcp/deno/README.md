@@ -47,7 +47,7 @@ The task grants only network access, environment reads, workspace file access, a
 
 1. Deploy this handler to a stable HTTPS host (Deno Deploy or a container/VM running Deno). Install OpenSCAD in the same runtime if CAD export is required.
 2. Configure `CADAM_MCP_TOKEN` in the host's secret manager. Never commit it or put it in a URL.
-3. Set `CADAM_ALLOWED_HOSTS` to the deployed hostname and `CADAM_ALLOWED_ORIGINS` to the exact trusted origin hostnames/origins expected by the deployment.
+3. Set `CADAM_ALLOWED_HOSTS` and `CADAM_ALLOWED_ORIGINS` to comma-separated hostname allowlists (for example, `cadam.example.com` and `chatgpt.com`, respectively).
 4. Verify `https://YOUR_HOST/mcp` with MCP Inspector and the bearer header before registering it in ChatGPT.
 5. In ChatGPT, open Settings → Apps (or Connectors, depending on the client rollout) → Advanced settings / Developer mode, then add a custom MCP app/server using the HTTPS MCP endpoint and its supported authentication method. Tool availability and custom-server setup differ by ChatGPT plan, workspace policy, and client. If the ChatGPT UI requires OAuth and does not offer a bearer-token field, this token-only starter is not sufficient for that registration: add an OAuth 2.1 authorization server before exposing it to that client.
 
