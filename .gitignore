@@ -30,6 +30,7 @@ dist-ssr
 
 .vercel
 /android/
+/desktop/release/
 
 # other secret files
 .env.local

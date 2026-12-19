@@ -1,0 +1,55 @@
+name: Build desktop installers
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            installer: AppImage and deb
+          - os: windows-latest
+            installer: Windows setup
+          - os: macos-latest
+            installer: macOS disk image
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+
+      - name: Use npm 10 for predictable installs
+        run: npm install --global npm@10.9.4
+
+      - name: Install Linux packaging dependencies
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install --yes libfuse2
+
+      - name: Install desktop dependencies
+        run: npm ci --prefix desktop --no-audit --no-fund
+
+      - name: Build installer
+        run: npm run dist --prefix desktop
+
+      - name: Upload direct-install files
+        uses: actions/upload-artifact@v4
+        with:
+          name: cadam-desktop-${{ runner.os }}
+          path: desktop/release/*
+          if-no-files-found: error
+          retention-days: 14

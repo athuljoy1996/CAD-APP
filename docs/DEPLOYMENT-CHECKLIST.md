@@ -81,6 +81,20 @@ cd android
 
 The Android project is generated locally and ignored by Git. The mobile build uses the app root as its base path and packages the same static assets into the WebView; the regular web build remains mounted at `/cadam`.
 
+## Desktop installers
+
+The `Build desktop installers` workflow produces Windows NSIS setup, macOS DMG, and Linux AppImage/deb artifacts on pushes, pull requests, or manual dispatch. Download the matching `cadam-desktop-*` artifact from the workflow run. These are unsigned test installers, retained for 14 days; production signing/notarization is not configured.
+
+The desktop wrapper loads `https://adam.new/cadam`, so the app requires an internet connection and uses the deployed backend. To build for the current desktop OS locally, install Node.js 24 and npm 10, then run:
+
+```sh
+npm install --global npm@10.9.4
+npm run desktop:install
+npm run desktop:dist
+```
+
+Installers are written to `desktop/release/`. Packaging is performed natively on each platform; Windows, macOS, and Linux installers should be built on their matching runners.
+
 ## 4. Preview deployment acceptance
 
 After deploying to a Preview URL:

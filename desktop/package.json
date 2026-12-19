@@ -1,0 +1,64 @@
+{
+  "name": "cadam-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CADAM desktop app",
+  "desktopName": "CADAM",
+  "author": {
+    "name": "CADAM",
+    "email": "noreply@github.com"
+  },
+  "homepage": "https://adam.new/cadam",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/athuljoy1996/CAD-APP.git"
+  },
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.adamcad.desktop",
+    "productName": "CADAM",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.cjs",
+      "package.json"
+    ],
+    "asar": true,
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.graphics-design"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "../public/cadam-icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Graphics",
+      "maintainer": "CADAM <noreply@github.com>",
+      "syncDesktopName": true
+    }
+  }
+}
