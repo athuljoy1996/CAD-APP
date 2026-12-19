@@ -31,7 +31,7 @@ jobs:
           echo "$JAVA_HOME_21_X64/bin" >> "$GITHUB_PATH"
 
       - name: Set up Android SDK
-        run: sdkmanager --install "platforms;android-36" "build-tools;36.0.0"
+        uses: android-actions/setup-android@v3
 
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
