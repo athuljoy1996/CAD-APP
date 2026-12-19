@@ -1,0 +1,120 @@
+name: CADAM MCP smoke test
+
+on:
+  push:
+    branches: [cadam-ai-foundation]
+    paths:
+      - "packages/cadam-mcp/**"
+      - "packages/engineering-core/**"
+      - "packages/bim-ifc/**"
+      - "packages/plant-engineering/**"
+      - "packages/fabrication-engineering/**"
+      - "src/server/aiChat.ts"
+      - "src/server/modelCapabilities.ts"
+      - "src/server/modelCapabilities.test.ts"
+      - "package.json"
+      - "package-lock.json"
+      - "docs/engineering-platform/**"
+      - "docs/DEPLOYMENT-CHECKLIST.md"
+      - ".github/workflows/cadam-mcp-smoke.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: packages/cadam-mcp/package.json
+
+      - name: Typecheck CADAM application and test model routing
+        run: |
+          npm ci --no-audit --no-fund
+          npm run typecheck
+          npm run lint
+          npx tsx --test src/server/modelCapabilities.test.ts
+
+      - name: Build production application
+        run: npm run build
+
+      - name: Validate engineering capability and traveler JSON
+        run: |
+          python -m json.tool docs/engineering-platform/capability-registry.json > /dev/null
+          python -m json.tool docs/engineering-platform/thermoplastic-shop-traveler.template.json > /dev/null
+
+      - name: Test and compile engineering core
+        working-directory: packages/engineering-core
+        run: |
+          npm install --no-audit --no-fund
+          npm test
+          npm run build
+
+      - name: Test and compile IFC adapter
+        working-directory: packages/bim-ifc
+        run: |
+          npm install --no-audit --no-fund
+          npm test
+          npm run build
+
+      - name: Test and compile plant engineering module
+        working-directory: packages/plant-engineering
+        run: |
+          npm install --no-audit --no-fund
+          npm test
+          npm run build
+
+      - name: Test and compile fabrication engineering module
+        working-directory: packages/fabrication-engineering
+        run: |
+          npm install --no-audit --no-fund
+          npm test
+          npm run build
+
+      - name: Set up Deno
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
+      - name: Check and test Deno MCP bridge
+        working-directory: packages/cadam-mcp/deno
+        run: |
+          deno task check
+          deno task test
+
+      - name: Install OpenSCAD
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes openscad
+
+      - name: Install MCP dependencies
+        working-directory: packages/cadam-mcp
+        run: npm install --no-audit --no-fund
+
+      - name: Compile MCP server
+        working-directory: packages/cadam-mcp
+        run: npm run build
+
+      - name: Export trail-run smoke-test model to STL
+        run: |
+          mkdir -p test-output
+          openscad -o test-output/trail-run-test.stl packages/cadam-mcp/test/fixtures/trail-run-test.scad
+          test -s test-output/trail-run-test.stl
+          file test-output/trail-run-test.stl
+
+      - name: Upload generated STL
+        uses: actions/upload-artifact@v4
+        with:
+          name: cadam-trail-run-test-stl
+          path: test-output/trail-run-test.stl
+          if-no-files-found: error
+          retention-days: 14
