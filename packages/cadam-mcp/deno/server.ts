@@ -127,7 +127,7 @@ const mcpHandler = createMcpHandler(() => {
     description: "Return the configured CADAM workspace and OpenSCAD executable.",
     inputSchema: z.object({}),
   }, async () => ({
-    content: [{ type: "text", text: `Workspace: ${WORKSPACE}\nOpenSCAD executable: ${OPENSCAD_BIN}` }] },
+    content: [{ type: "text", text: `Workspace: ${WORKSPACE}\nOpenSCAD executable: ${OPENSCAD_BIN}` }],
   }));
 
   return server;
