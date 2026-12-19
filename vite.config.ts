@@ -6,7 +6,7 @@ import path from 'path';
 import react from '@vitejs/plugin-react';
 import { defineConfig, type Plugin } from 'vite';
 
-const appBase = '/cadam';
+const appBase = process.env.CAPACITOR_BUILD === 'true' ? '/' : '/cadam';
 const normalizedAppBase = appBase.replace(/\/$/, '');
 
 function serveOpenScadWasmInDev(): Plugin {
@@ -75,7 +75,7 @@ export default defineConfig({
     outDir: 'dist/cadam',
     emptyOutDir: true,
 
-    sourcemap: true,
+    sourcemap: process.env.CAPACITOR_BUILD !== 'true',
   },
   environments: {
     client: {

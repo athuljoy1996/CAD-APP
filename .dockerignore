@@ -1,0 +1,12 @@
+.git
+.github
+.husky
+.vscode
+.idea
+node_modules
+dist
+.output
+.env
+.env.*
+*.log
+test-output

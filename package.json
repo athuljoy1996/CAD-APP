@@ -10,6 +10,11 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:android": "node scripts/build-android.mjs",
+    "android:add": "cap add android",
+    "android:sync": "cap sync android",
+    "android:debug": "cd android && ./gradlew assembleDebug",
+    "start": "vite preview --host 0.0.0.0 --port 3000 --strictPort",
     "lint": "eslint . --ignore-pattern 'supabase/**'",
     "typecheck": "tsc -b --noEmit",
     "format": "prettier --write .",
@@ -21,8 +26,11 @@
   "dependencies": {
     "@ai-sdk/anthropic": "^3.0.143",
     "@ai-sdk/google": "^3.0.75",
+    "@ai-sdk/openai": "^3.0.150",
     "@ai-sdk/react": "^3.0.100",
     "@anthropic-ai/sdk": "^0.96.0",
+    "@capacitor/android": "9.2.0",
+    "@capacitor/core": "9.2.0",
     "@fal-ai/client": "^1.10.1",
     "@google/genai": "^2.2.0",
     "@hookform/resolvers": "^3.9.0",
@@ -60,7 +68,6 @@
     "@react-three/fiber": "^9.1.2",
     "@sentry/react": "^9.1.0",
     "@sentry/vite-plugin": "^3.1.2",
-    "@sitnik/nanoid": "npm:@jsr/sitnik__nanoid@^5.1.2",
     "@streamdown/cjk": "^1.0.3",
     "@streamdown/code": "^1.1.1",
     "@streamdown/math": "^1.0.2",
@@ -104,8 +111,7 @@
     "tailwindcss-animate": "^1.0.7",
     "three": "^0.160.1",
     "vaul": "^1.0.0",
-    "zod": "^3.23.8",
-    "@ai-sdk/openai": "^3.0.150"
+    "zod": "^3.23.8"
   },
   "overrides": {
     "fflate": "$fflate",
@@ -113,6 +119,7 @@
     "katex": "$katex"
   },
   "devDependencies": {
+    "@capacitor/cli": "9.2.0",
     "@eslint/js": "^9.11.1",
     "@tanstack/eslint-plugin-query": "^5.64.2",
     "@types/node": "^22.7.3",

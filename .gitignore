@@ -29,6 +29,7 @@ dist-ssr
 .env
 
 .vercel
+/android/
 
 # other secret files
 .env.local

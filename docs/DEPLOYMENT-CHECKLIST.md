@@ -15,22 +15,22 @@ The Vite app is mounted at `/cadam` (see `vite.config.ts`). Configure the produc
 
 Set the following in the hosting provider's production environment. Use the same values for Preview only when they point to a non-production Supabase project and test credentials.
 
-| Variable | Exposure | Requirement |
-| --- | --- | --- |
-| `VITE_SUPABASE_URL` | Browser-visible | Required; production Supabase project URL |
-| `VITE_SUPABASE_ANON_KEY` | Browser-visible | Required; publishable/anon key only; database access must be protected by RLS |
-| `OPENAI_API_KEY` | Server secret | Required only if OpenAI models are enabled |
-| `ANTHROPIC_API_KEY` | Server secret | Required only if Anthropic models are enabled |
-| `GOOGLE_API_KEY` | Server secret | Required only if Google models are enabled |
-| `OPENROUTER_API_KEY` | Server secret | Required only if OpenRouter models are enabled |
-| `FAL_KEY` | Server secret | Required only if FAL image/media features are enabled |
-| `SUPABASE_SERVICE_ROLE_KEY` | Server secret | Only if a server-side privileged Supabase operation requires it; never prefix with `VITE_` |
-| `ACCOUNT_PURGE_SECRET` | Server secret | Required only when the upstream account-deletion worker calls the internal purge endpoint |
-| `BILLING_SERVICE_URL`, `BILLING_SERVICE_KEY` | Server secret | Required only when the external billing integration is enabled |
-| `WEBHOOK_BASE_URL` | Server configuration | Public canonical application URL when webhook callbacks are used |
-| `VITE_SENTRY_DSN`, `VITE_SENTRY_ENVIRONMENT` | Browser-visible | Optional error monitoring configuration |
-| `VITE_POSTHOG_PROJECT_KEY` | Browser-visible | Optional product analytics configuration |
-| `VITE_SSO_PROVIDER`, `VITE_ACCOUNT_URL` | Browser-visible | Optional SSO/account-management configuration |
+| Variable                                     | Exposure             | Requirement                                                                                |
+| -------------------------------------------- | -------------------- | ------------------------------------------------------------------------------------------ |
+| `VITE_SUPABASE_URL`                          | Browser-visible      | Required; production Supabase project URL                                                  |
+| `VITE_SUPABASE_ANON_KEY`                     | Browser-visible      | Required; publishable/anon key only; database access must be protected by RLS              |
+| `OPENAI_API_KEY`                             | Server secret        | Required only if OpenAI models are enabled                                                 |
+| `ANTHROPIC_API_KEY`                          | Server secret        | Required only if Anthropic models are enabled                                              |
+| `GOOGLE_API_KEY`                             | Server secret        | Required only if Google models are enabled                                                 |
+| `OPENROUTER_API_KEY`                         | Server secret        | Required only if OpenRouter models are enabled                                             |
+| `FAL_KEY`                                    | Server secret        | Required only if FAL image/media features are enabled                                      |
+| `SUPABASE_SERVICE_ROLE_KEY`                  | Server secret        | Only if a server-side privileged Supabase operation requires it; never prefix with `VITE_` |
+| `ACCOUNT_PURGE_SECRET`                       | Server secret        | Required only when the upstream account-deletion worker calls the internal purge endpoint  |
+| `BILLING_SERVICE_URL`, `BILLING_SERVICE_KEY` | Server secret        | Required only when the external billing integration is enabled                             |
+| `WEBHOOK_BASE_URL`                           | Server configuration | Public canonical application URL when webhook callbacks are used                           |
+| `VITE_SENTRY_DSN`, `VITE_SENTRY_ENVIRONMENT` | Browser-visible      | Optional error monitoring configuration                                                    |
+| `VITE_POSTHOG_PROJECT_KEY`                   | Browser-visible      | Optional product analytics configuration                                                   |
+| `VITE_SSO_PROVIDER`, `VITE_ACCOUNT_URL`      | Browser-visible      | Optional SSO/account-management configuration                                              |
 
 The authoritative variable usage is the application source and `.env.local.template`; this table identifies the deployment-facing configuration currently documented in the repository. Confirm optional integrations against the features enabled in the target environment.
 
@@ -62,6 +62,24 @@ npx tsx --test src/server/modelCapabilities.test.ts
 ```
 
 The GitHub Actions workflow `CADAM MCP smoke test` runs the application typecheck, lint, model-routing test, production build, engineering package tests/builds, Deno MCP typecheck/tests, and an OpenSCAD STL export smoke test. Treat a green run on the exact release commit as a required release gate.
+
+## Android test APK
+
+The `Build Android test APK` GitHub Actions workflow builds a debug APK on pushes, pull requests, or manual dispatch and uploads it as the `cadam-android-test-apk` artifact for 14 days. The APK is for testing and uses placeholder Supabase settings; it is not a signed production release.
+
+To build locally, install Node.js 24, npm 10, the Android SDK, and Java 21, then run:
+
+```sh
+npm install --global npm@10.9.4
+npm ci
+npm run build:android
+npx cap add android # first build only
+npx cap sync android
+cd android
+./gradlew testDebugUnitTest assembleDebug
+```
+
+The Android project is generated locally and ignored by Git. The mobile build uses the app root as its base path and packages the same static assets into the WebView; the regular web build remains mounted at `/cadam`.
 
 ## 4. Preview deployment acceptance
 
