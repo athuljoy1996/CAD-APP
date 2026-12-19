@@ -10,7 +10,7 @@ This branch contains executable foundations, not a production-certified engineer
 | `@cadam/bim-ifc` | IFC STEP header/schema/entity inventory and a `web-ifc` parser adapter | No full IDS/MVD validation, geometry QA, BCF workflow, clash engine, or Revit round-trip |
 | `@cadam/plant-engineering` | P&ID graph schema, unique tags, endpoint checks, disconnected-node and missing design-basis warnings | No graphical P&ID editor, hydraulic solver, stress analysis, spec catalogue, PCF writer, or Plant 3D bridge |
 | `@cadam/fabrication-engineering` | Bend allowance using an explicitly supplied K-factor, controlled shop-job schema and evidence/release gates | No automatic material property inference, qualified joining parameters, nesting optimiser, CNC postprocessor or machine control |
-| `packages/cadam-mcp` | Local stdio MCP tools for OpenSCAD workspace/model operations and supported exports | No authenticated remote MCP gateway or Android client connection |
+| `packages/cadam-mcp` | Local stdio MCP tools plus a Deno 2 Streamable HTTP bridge with bearer-token, host and origin checks for OpenSCAD workspace/model operations and supported exports | Shared-token starter only; no OAuth 2.1, tenant isolation, Supabase ACL integration, or verified ChatGPT client registration |
 
 ## AI provider routing
 
@@ -18,7 +18,7 @@ OpenAI-prefixed model IDs now route through the first-party `@ai-sdk/openai` ada
 
 ## Verification
 
-The GitHub Actions workflow typechecks the application, runs model-routing tests, tests/builds each engineering package, compiles the MCP server, and exports a sample STL with OpenSCAD. The workflow also keeps the root npm lockfile synchronized when dependencies change.
+The GitHub Actions workflow typechecks the application, runs model-routing tests, tests/builds each engineering package, checks/tests the Deno MCP bridge, compiles the stdio MCP server, and exports a sample STL with OpenSCAD. The workflow also keeps the root npm lockfile synchronized when dependencies change.
 
 A passing CI run proves the listed software checks only. It does not certify IFC deliverables, engineering calculations, native Autodesk integrations, fabrication procedures, or released designs.
 
@@ -29,4 +29,4 @@ A passing CI run proves the listed software checks only. It does not certify IFC
 3. Add Revit and Plant 3D adapters that execute inside supported Autodesk environments.
 4. Add FreeCAD/OpenCascade workers for B-rep, STEP/IGES, drawings and robust geometry validation.
 5. Add material/vendor data, qualified procedure references, nesting and machine-specific postprocessors.
-6. Expose authenticated, tenant-isolated remote MCP over HTTPS and verify each supported ChatGPT client separately.
+6. Replace the Deno bridge's shared bearer token with OAuth 2.1 and per-user/tenant authorization, then deploy a stable HTTPS endpoint and verify each supported ChatGPT client separately.
