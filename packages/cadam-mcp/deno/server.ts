@@ -7,7 +7,7 @@ const MCP_TOKEN = Deno.env.get("CADAM_MCP_TOKEN") ?? "";
 const PORT_PATH = "/mcp";
 
 export function safeModelName(name: string): string {
-  const clean = name.trim().replace(/[^a-zA-Z0-9_-]/g, "-").replace(/-+/g, "-");
+  const clean = name.trim().replace(/[^a-zA-Z0-9_-]/g, "-").replace(/-+/g, "-").replace(/^-+|-+$/g, "");
   if (!clean || clean.length > 80) {
     throw new Error("Name must contain 1–80 letters, numbers, hyphens, or underscores.");
   }
