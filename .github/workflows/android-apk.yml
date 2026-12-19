@@ -45,6 +45,7 @@ jobs:
           VITE_SENTRY_ENVIRONMENT: test
         run: |
           npm run build:android
+          find .output/public -maxdepth 3 -type f -print | sort | head -80
           test -s .output/public/index.html
 
       - name: Generate Android project
