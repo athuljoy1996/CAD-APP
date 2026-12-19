@@ -86,6 +86,17 @@ jobs:
           npm test
           npm run build
 
+      - name: Set up Deno
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
+      - name: Check and test Deno MCP bridge
+        working-directory: packages/cadam-mcp/deno
+        run: |
+          deno task check
+          deno task test
+
       - name: Install OpenSCAD
         run: |
           sudo apt-get update
