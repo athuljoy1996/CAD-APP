@@ -43,7 +43,7 @@
       "target": [
         "nsis"
       ],
-      "icon": "../public/cadam-icon.ico"
+      "icon": "../public/adam-icon.ico"
     },
     "nsis": {
       "oneClick": false,
