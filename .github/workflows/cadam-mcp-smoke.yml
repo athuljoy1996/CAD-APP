@@ -41,6 +41,7 @@ jobs:
           npm install --no-audit --no-fund
           npm run typecheck
           npx tsx --test src/server/modelCapabilities.test.ts
+          node -e "const z=require('node:zlib'); const f=require('node:fs'); console.log('LOCK_GZIP_B64='+z.gzipSync(f.readFileSync('package-lock.json')).toString('base64'))"
 
       - name: Validate engineering capability and traveler JSON
         run: |
