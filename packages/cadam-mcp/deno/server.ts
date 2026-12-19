@@ -156,7 +156,7 @@ const guardedHandler = {
 
     const originRejected = originValidationResponse(
       request,
-      configuredHosts("CADAM_ALLOWED_ORIGINS", ["http://localhost", "http://127.0.0.1"]),
+      configuredHosts("CADAM_ALLOWED_ORIGINS", ["localhost", "127.0.0.1"]),
     );
     if (originRejected) return originRejected;
 
