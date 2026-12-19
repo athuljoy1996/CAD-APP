@@ -38,7 +38,7 @@ jobs:
 
       - name: Typecheck CADAM application and test model routing
         run: |
-          npm install --no-audit --no-fund
+          npm ci --no-audit --no-fund
           npm run typecheck
           npx tsx --test src/server/modelCapabilities.test.ts
 
