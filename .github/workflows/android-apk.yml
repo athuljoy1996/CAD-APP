@@ -25,14 +25,13 @@ jobs:
       - name: Use npm 10 for lockfile-compatible installs
         run: npm install --global npm@10.9.4
 
-      - name: Set up Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 21
+      - name: Select Java 21
+        run: |
+          echo "JAVA_HOME=$JAVA_HOME_21_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_21_X64/bin" >> "$GITHUB_PATH"
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        run: sdkmanager --install "platforms;android-36" "build-tools;36.0.0"
 
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
